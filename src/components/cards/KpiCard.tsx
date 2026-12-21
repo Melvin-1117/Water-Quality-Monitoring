@@ -6,12 +6,23 @@ interface KpiCardProps {
   value: string;
   suffix?: string;
   valueClassName?: string;
+  highlighted?: boolean;
 }
 
-export function KpiCard({ label, value, suffix, valueClassName }: KpiCardProps) {
+export function KpiCard({ label, value, suffix, valueClassName, highlighted }: KpiCardProps) {
   return (
-    <Card className="px-5 py-4">
-      <p className="text-[12.5px] font-medium text-ink-secondary">{label}</p>
+    <Card
+      className={cn(
+        'px-5 py-4 transition-all duration-300',
+        highlighted && 'border-status-alert-border bg-status-alert-bg/40 ring-2 ring-status-alert-border/50'
+      )}
+    >
+      <p className="flex items-center gap-2 text-[12.5px] font-medium text-ink-secondary">
+        {label}
+        {highlighted && (
+          <span className="inline-flex h-1.5 w-1.5 animate-pulse rounded-full bg-status-alert-fg" aria-hidden="true" />
+        )}
+      </p>
       <div className="mt-2 flex items-baseline gap-1.5">
         <span
           className={cn(

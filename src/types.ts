@@ -7,6 +7,10 @@ export interface Reading {
   dissolved_oxygen: number;
   turbidity: number;
   temperature: number;
+  ec?: number | null;
+  wqi?: number | null;
+  wqi_category?: string | null;
+  source?: string | null;
 }
 
 export interface Node {
@@ -15,6 +19,9 @@ export interface Node {
   location: string;
   status: NodeStatus;
   last_seen: string; // ISO string
+  upstream_order?: number;
+  lat?: number | null;
+  lng?: number | null;
 }
 
 export type AlertSeverity = 'low' | 'medium' | 'high';
@@ -26,26 +33,23 @@ export interface Alert {
   message: string;
   created_at: string; // ISO string
   resolved: boolean;
+  parameter?: string;
+  value?: number | null;
+  threshold_text?: string | null;
+  acknowledged?: boolean;
+  resolved_at?: string | null;
 }
 
-export interface FLStatus {
-  round: number;
-  total_rounds: number;
-  clients_active: number;
-  clients_total: number;
-  aggregation: string;
-  last_aggregation_at: string; // ISO string
-  global_f1: number | null;
-}
-
-export interface FLRound {
-  round: number;
-  clients_participating: number;
-  clients_total: number;
-  aggregated_at: string; // ISO string
-  local_f1_avg: number | null;
-  global_f1: number | null;
-  global_loss: number | null;
+export interface DashboardSummary {
+  nodes_total: number;
+  nodes_online: number;
+  nodes_suspicious: number;
+  nodes_offline: number;
+  active_alerts: number;
+  readings_today: number;
+  avg_wqi: number | null;
+  avg_wqi_category: string | null;
+  updated_at: string;
 }
 
 export type WaterParameter = 'ph' | 'dissolved_oxygen' | 'turbidity' | 'temperature';
@@ -58,4 +62,24 @@ export interface ParameterThreshold {
   max?: number;
   decimals: number;
   description: string;
+}
+
+export interface SimNodeStatus {
+  mode: string;
+  offline: boolean;
+  event_tick: number;
+  offline_remaining_seconds: number | null;
+}
+
+export interface SimStatus {
+  running: boolean;
+  interval_seconds: number;
+  tick: number;
+  autopilot: boolean;
+  nodes: Record<string, SimNodeStatus>;
+}
+
+export interface ApiMessage {
+  ok?: boolean;
+  message?: string;
 }

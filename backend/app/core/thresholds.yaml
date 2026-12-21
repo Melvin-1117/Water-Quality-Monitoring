@@ -1,0 +1,41 @@
+# Prototype decision thresholds for the RiverWatch monitoring system.
+# These values are starting points inspired by surface-water quality guidance
+# and are intentionally kept in one editable file so they can be tuned after
+# calibration / guide review.
+
+parameters:
+  ph:
+    label: pH
+    unit: ""
+    decimals: 1
+    min: 6.5          # normal range: 6.5 - 8.5
+    max: 8.5
+    warning_min: 6.0  # 6.0 - 6.5 is warning, below 6.0 is critical
+    warning_max: 9.0  # 8.5 - 9.0 is warning, above 9.0 is critical
+
+  dissolved_oxygen:
+    label: Dissolved oxygen
+    unit: mg/L
+    decimals: 1
+    min: 5.0          # healthy minimum
+    max: null
+    warning_min: 4.0  # 4.0 - 5.0 is warning, below 4.0 is critical
+    warning_max: null
+
+  turbidity:
+    label: Turbidity
+    unit: NTU
+    decimals: 1
+    min: null
+    max: 25.0         # above 25 is warning
+    warning_min: null
+    warning_max: 50.0 # above 50 is critical
+
+  temperature:
+    label: Water temperature
+    unit: "°C"
+    decimals: 1
+    min: 10.0
+    max: 32.0         # above 32 is warning
+    warning_min: 5.0  # below 5 or above 35 is critical
+    warning_max: 35.0

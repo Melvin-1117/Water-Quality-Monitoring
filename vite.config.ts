@@ -10,5 +10,13 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    strictPort: true,
+    proxy: {
+      // Same-origin `/api/*` calls from the dashboard are forwarded to FastAPI.
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+      },
+    },
   },
 });

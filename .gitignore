@@ -1,6 +1,15 @@
 node_modules
 dist
 dist-ssr
-.env.local
+.env
 *.local
 .DS_Store
+
+# Python backend
+backend/.venv/
+backend/.env
+backend/data/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db

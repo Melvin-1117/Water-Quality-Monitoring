@@ -1,0 +1,31 @@
+# Optional PostgreSQL for running the backend against a production-like database.
+# The prototype defaults to SQLite, so Docker is NOT required for the demo.
+#
+# Usage:
+#   docker compose up -d db
+#   $env:RIVERWATCH_DATABASE_URL="postgresql+psycopg://riverwatch:riverwatch@localhost:5432/riverwatch"
+#   backend\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000   (run from backend/)
+#
+# Tables are created automatically on startup.
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: riverwatch-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: riverwatch
+      POSTGRES_USER: riverwatch
+      POSTGRES_PASSWORD: riverwatch
+    ports:
+      - "5432:5432"
+    volumes:
+      - riverwatch_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U riverwatch -d riverwatch"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  riverwatch_pgdata:

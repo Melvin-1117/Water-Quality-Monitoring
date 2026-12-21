@@ -13,3 +13,44 @@
     border-color: #e4e7ec;
   }
 }
+
+/* Live sensor board: slow river wave drift (one 120-unit period per loop). */
+@keyframes sensor-wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-120px);
+  }
+}
+
+.sensor-wave-slow {
+  animation: sensor-wave 12s linear infinite;
+}
+
+.sensor-wave-fast {
+  animation: sensor-wave 7.5s linear infinite;
+}
+
+@keyframes sensor-payload-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sensor-payload-in {
+  animation: sensor-payload-in 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sensor-wave-slow,
+  .sensor-wave-fast,
+  .sensor-payload-in {
+    animation: none;
+  }
+}

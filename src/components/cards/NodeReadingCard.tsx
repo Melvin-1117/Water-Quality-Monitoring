@@ -26,7 +26,6 @@ interface MetricCellProps {
 function MetricCell({ label, parameter, value, unit, offline }: MetricCellProps) {
   const showDash = offline || value === null || value === undefined;
   const outOfRange = !showDash && isParameterOutOfRange(parameter, value);
-  const highlightAlert = outOfRange && (parameter === 'dissolved_oxygen' || parameter === 'turbidity');
 
   return (
     <div>
@@ -37,12 +36,12 @@ function MetricCell({ label, parameter, value, unit, offline }: MetricCellProps)
             'tabular-nums text-[20px] font-semibold leading-none tracking-tight',
             showDash
               ? 'text-ink-muted'
-              : highlightAlert
+              : outOfRange
                 ? 'text-status-alert-fg'
                 : 'text-ink'
           )}
         >
-          {showDash ? '--' : formatMetric(value, 1)}
+          {showDash || value === null ? '--' : formatMetric(value, 1)}
         </span>
         {!showDash && unit && (
           <span className="text-[12px] font-normal text-ink-secondary">{unit}</span>
@@ -56,31 +55,29 @@ export function NodeReadingCard({ node, reading }: NodeReadingCardProps) {
   const effectiveStatus = getEffectiveNodeStatus(node);
   const isOffline = effectiveStatus === 'offline';
   const isSuspicious = effectiveStatus === 'suspicious';
+  const hasWqi = !isOffline && reading?.wqi !== undefined && reading?.wqi !== null;
 
   return (
     <Link
       to={`/nodes/${encodeURIComponent(node.node_id)}`}
-      className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-card"
+      className="block rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
     >
       <Card
         className={cn(
           'flex h-full flex-col transition-colors hover:border-ink/25',
-          isSuspicious && 'border-status-alert-border hover:border-status-alert-fg/50'
+          isSuspicious && 'border-status-alert-border ring-2 ring-status-alert-border/30'
         )}
       >
         <div className="flex items-center justify-between gap-2 px-5 pt-5">
-          <h3 className="truncate text-[14.5px] font-semibold text-ink">{node.name}</h3>
+          <div className="min-w-0">
+            <h3 className="truncate text-[14.5px] font-semibold text-ink">{node.name}</h3>
+            <p className="truncate text-[12px] text-ink-secondary">{node.location}</p>
+          </div>
           <NodeStatusBadge status={effectiveStatus} />
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-5 px-5 py-5">
-          <MetricCell
-            label="pH"
-            parameter="ph"
-            value={reading?.ph ?? null}
-            unit=""
-            offline={isOffline}
-          />
+          <MetricCell label="pH" parameter="ph" value={reading?.ph ?? null} unit="" offline={isOffline} />
           <MetricCell
             label="Dissolved oxygen"
             parameter="dissolved_oxygen"
@@ -104,12 +101,17 @@ export function NodeReadingCard({ node, reading }: NodeReadingCardProps) {
           />
         </div>
 
-        <div className="mt-auto border-t border-divider px-5 py-3">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-divider px-5 py-3">
           <p className="tabular-nums text-[12px] text-ink-secondary">
             {isOffline
               ? `No data since ${formatTimeHMS(node.last_seen)}`
               : `Last reading ${formatTimeHMS(reading?.timestamp ?? node.last_seen)}`}
           </p>
+          {hasWqi && reading?.wqi !== null && (
+            <span className="tabular-nums text-[12px] font-medium text-ink-secondary">
+              WQI {formatMetric(reading.wqi, 1)}
+            </span>
+          )}
         </div>
       </Card>
     </Link>

@@ -8,8 +8,6 @@ const NAV_ITEMS = [
   { to: '/nodes', label: 'Nodes', end: false },
   { to: '/trends', label: 'Trends', end: false },
   { to: '/alerts', label: 'Alerts', end: false },
-  { to: '/federated-learning', label: 'Federated learning', end: false },
-  { to: '/settings', label: 'Settings', end: false },
 ];
 
 interface SidebarProps {
@@ -83,17 +81,21 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           ))}
         </nav>
 
-        {/* Mock data notice */}
-        {IS_MOCK_MODE && (
-          <div className="p-3.5">
-            <div
-              role="note"
-              className="rounded-xl bg-[#F2F4F7] px-3.5 py-3 text-[12px] leading-[1.45] text-ink-secondary"
-            >
-              Sample data shown. Connect the FastAPI backend to see live readings.
-            </div>
+        {/* Data source notice */}
+        <div className="p-3.5">
+          <div
+            role="note"
+            className={
+              IS_MOCK_MODE
+                ? 'rounded-xl bg-status-warning-bg px-3.5 py-3 text-[12px] leading-[1.45] text-status-warning-fg'
+                : 'rounded-xl bg-[#F2F4F7] px-3.5 py-3 text-[12px] leading-[1.45] text-ink-secondary'
+            }
+          >
+            {IS_MOCK_MODE
+              ? 'Sample data shown. Start the FastAPI backend and set VITE_USE_MOCK=false to see live readings.'
+              : 'Live mode: readings stream from the FastAPI backend every few seconds.'}
           </div>
-        )}
+        </div>
       </aside>
     </>
   );
